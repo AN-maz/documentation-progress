@@ -17,4 +17,7 @@ void main() {
   print('Jurusan: $jurusan');
   // TODO: tampilkan "${nama} dari jurusan ${jurusan}", versi operator +,
   //       dan panjang string (nama.length)
+
+  print('${nama} dari jurusan ${jurusan}');
+  print(nama.length);
 }

@@ -12,4 +12,8 @@
 void main() {
   print('Halo, dunia!');
   // TODO: lanjutkan di sini
+
+  print("Hallo, dunia");
+  print("Nama saya Purwa");
+  print("saya sedang belajar dart");
 }

@@ -11,5 +11,5 @@
 void main() {
   print('Nama: Purwa');
   print('Jurusan: Informatika');
-  print('Semester: 3');
+  // print('Semester: 3');
 }
