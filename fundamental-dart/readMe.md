@@ -126,3 +126,11 @@
 - **5.6** Nested Collections
 
 ---
+
+## ➡️ Lanjutan
+
+Setelah lima pertemuan ini selesai, lanjut ke modul OOP:
+
+> 📘 [`../oop-dart/`](../oop-dart/readMe.md) — Class & Object, Inheritance, Abstract, Interface, Mixin, sampai fitur Dart 3 (`sealed`, pattern matching, class modifier).
+
+---
