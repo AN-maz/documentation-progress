@@ -518,6 +518,37 @@ hello.dart  →  perintah `dart run`  →  Dart memproses program  →  output d
 | `Expected ';'`                     | Periksa titik koma yang hilang.                                     |
 | File belum berubah saat dijalankan | Simpan file sebelum menjalankan kembali.                            |
 
+### 1.6.1 Membuat project dengan `dart create`
+
+Membuat folder manual cukup untuk latihan satu file. Untuk project yang lebih besar, Dart SDK sudah menyediakan generator project:
+
+```bash
+dart create -t console hello_dart
+```
+
+Flag `-t console` memilih template aplikasi command-line, dan nama project tidak boleh mengandung spasi.
+
+Struktur yang dihasilkan generator:
+
+| Path                      | Isi                                              |
+| ------------------------- | ------------------------------------------------ |
+| `bin/hello_dart.dart`     | entry point — file yang dijalankan               |
+| `lib/hello_dart.dart`     | kode library yang bisa dipakai ulang             |
+| `test/hello_dart_test.dart`| unit test (`dart test`)                         |
+| `pubspec.yaml`            | metadata project dan daftar dependency           |
+| `analysis_options.yaml`   | aturan lint                                      |
+
+Lalu jalankan:
+
+```bash
+cd hello_dart
+dart pub get                  # unduh dependency (sekali saja)
+dart run                      # menjalankan bin/hello_dart.dart
+dart run bin/hello_dart.dart  # menyebut file secara eksplisit
+```
+
+Perhatikan bedanya dengan bab sebelumnya: `dart run` **tanpa** nama file hanya bekerja di dalam project yang punya `pubspec.yaml`, dan akan menjalankan `bin/<nama_project>.dart`. Di folder latihan biasa, nama file wajib disebut.
+
 ## 1.7 The `main()` Function
 
 ### Apa itu `main()`?

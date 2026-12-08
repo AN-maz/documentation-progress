@@ -20,7 +20,7 @@ Setelah menyelesaikan pertemuan ini, kamu diharapkan mampu:
 
 Percabangan (conditional) adalah cara program mengambil keputusan. Program membaca suatu kondisi, mengevaluasi apakah kondisi itu benar (`true`) atau salah (`false`), lalu menjalankan kode yang sesuai.
 
-Bayangkan처럼 saklar lampu: saklar dalam posisi `if` menyalakan lampu A, posisi `else` menyalakan lampu B. Program kamu juga bekerja seperti itu — satu kondisi, dua jalur eksekusi yang berbeda.
+Bayangkan seperti saklar lampu: saklar dalam posisi `if` menyalakan lampu A, posisi `else` menyalakan lampu B. Program kamu juga bekerja seperti itu — satu kondisi, dua jalur eksekusi yang berbeda.
 
 ```
 Kondisi?  ── ya ──>  Jalur 1 (jalankan kode A)
@@ -485,7 +485,7 @@ Pola `>= 85` berarti "nilai yang lebih besar atau sama dengan 85". Karena Dart m
 
 ### Apa itu loop?
 
-Loop (perulangan) adalah 语句 yang menjalankan blok kode berulang kali selama kondisi tertentu masih terpenuhi. Loop sangat penting karena membuat programmu bisa memproses data sebanyak apa pun tanpa menulis kode berulang.
+Loop (perulangan) adalah pernyataan yang menjalankan blok kode berulang kali selama kondisi tertentu masih terpenuhi. Loop sangat penting karena membuat programmu bisa memproses data sebanyak apa pun tanpa menulis kode berulang.
 
 ```
 Mulai
@@ -849,7 +849,7 @@ Output:
 
 ### Kapan berhenti mendahulukan continue?
 
-Biasanya `continue` diletakkan **di awal** blok, lalu kode utama follows setelahnya.
+Biasanya `continue` diletakkan **di awal** blok, lalu kode utama ditulis setelahnya.
 
 ```dart
 void main() {
@@ -1130,7 +1130,7 @@ Nilai perlu diperbaiki
 
 - Percabangan: `if`, `else if`, `else`, dan kondisi majemuk dengan `&&` / `||`.
 - `switch` statement untuk banyak cabang aksi; `switch` expression (Dart 3) untuk banyak cabang nilai, dengan `=>` dan pola.
-- Loop: `for` (jumlah pasti), `for-in` (iterasi koleksi), `while` (bergfantung kondisi), `do-while` (minimal satu kali).
+- Loop: `for` (jumlah pasti), `for-in` (iterasi koleksi), `while` (bergantung kondisi), `do-while` (minimal satu kali).
 - `break` menghentikan loop, `continue` melewati iterasi saat ini.
 - Nested loop untuk memproses data dua dimensi, dan `break label` untuk menghentikan loop luar.
 

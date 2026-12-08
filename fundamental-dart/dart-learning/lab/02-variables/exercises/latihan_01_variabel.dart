@@ -10,4 +10,19 @@
 
 void main() {
   // TODO: mulai di sini
+
+  String nama = "Purwa";
+  int umur = 10;
+  double tinggi = 179.99;
+  bool hidup = true;
+
+  print('nama : $nama \n umur: $umur \n tinggi: $tinggi \n hidup: $hidup');
+
+  nama = "purwa2";
+  print("ganti nama : $nama");
+  
+  var baru = 10.9;
+
+  print(baru.runtimeType);
+  
 }

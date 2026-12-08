@@ -125,7 +125,7 @@ null
 Purwa
 ```
 
-Variabel `nama` di atas tidak langsung bisa dipakai sebelum diisi karena Dart menerapkan null safety. Kita akan membahas null safety lebih lanjut pada Pertemuan 6.
+Variabel `nama` di atas tidak langsung bisa dipakai sebelum diisi karena Dart menerapkan null safety. Null safety dibahas tuntas di bagian 2.8.7 dan 2.8.8.
 
 ## 2.2 Variable Declaration: `var`, `dynamic`, and Explicit Types
 
@@ -337,6 +337,62 @@ Output:
 [80, 90, 100]
 ```
 
+### 2.3.5 `final` vs `const` pada koleksi
+
+Perbedaan `final` dan `const` paling terasa saat dipakai pada `List`, `Set`, atau `Map`:
+
+```dart
+void main() {
+  final List<int> angka = [1, 2, 3];
+  angka.add(4);              // boleh — final hanya mengunci variabelnya
+  print(angka);              // [1, 2, 3, 4]
+
+  const List<int> tetap = [1, 2, 3];
+  // tetap.add(4);           // Error: Unsupported operation: Cannot add to an unmodifiable list
+  print(tetap);              // [1, 2, 3]
+}
+```
+
+| Deklarasi        | Variabel bisa di-assign ulang? | Isi koleksi bisa diubah? |
+| ---------------- | ------------------------------ | ------------------------ |
+| `final list = []`| ❌                             | ✅ (`add`, `remove`, `[0] =`) |
+| `const list = []`| ❌                             | ❌ (benar-benar read-only) |
+
+Jadi butuh koleksi data yang tidak boleh berubah sama sekali? Pakai `const`. Butuh variabel yang selalu menunjuk koleksi yang sama tapi isinya bertambah? Pakai `final`.
+
+### 2.3.6 `late` — deklarasi nilai ditunda
+
+`late` dipakai kalau variabel non-nullable belum bisa diisi saat deklarasi. Dart akan menunda inisialisasi sampai variabel itu **pertama kali diakses**:
+
+```dart
+void main() {
+  print('Mulai');                       // Mulai
+
+  late String nama = ambilNama();
+  print('Sebelum variabel dipakai');    // Sebelum variabel dipakai
+  print(nama);                          // ambilNama() dijalankan → Purwa
+}
+
+String ambilNama() {
+  print('ambilNama() dijalankan');
+  return 'Purwa';
+}
+```
+
+Perhatikan urutan output: `ambilNama()` baru dijalankan saat `print(nama)`, bukan saat baris `late` dideklarasikan. Inilah arti **lazy initialization**.
+
+`late` juga bisa dipakai tanpa nilai awal, lalu diisi belakangan:
+
+```dart
+void main() {
+  late int nilai;
+  nilai = 90;
+  print(nilai); // 90
+}
+```
+
+> ⚠️ Risiko: kalau variabel `late` diakses sebelum diisi, program gagal saat runtime dengan `LateInitializationError`. `late` bukan cara menghindari aturan null safety, hanya menunda pengecekan.
+
 ### Ringkasan
 
 | Kebutuhan                                   | Pilihan                     |
@@ -539,17 +595,94 @@ Informatika
 20
 ```
 
+### 2.4.6 `num` — induk dari `int` dan `double`
+
+`int` dan `double` sama-sama turunan `num`. Kalau sebuah nilai bisa berupa bilangan bulat **atau** pecahan, deklarasikan sebagai `num`:
+
+```dart
+void main() {
+  num nilai = 10;
+  print(nilai.runtimeType); // int
+  nilai = 3.5;
+  print(nilai.runtimeType); // double
+
+  num rata = (80 + 90) / 2;
+  print(rata);              // 85.0
+  print(rata.toInt());      // 85
+}
+```
+
+`num` berguna untuk data campuran, tapi kurang presisi untuk perhitungan matematis: `num` tidak punya `round()` yang setipe dengan `double`. Kalau butuh presisi, tetap pakai `double`.
+
+| Deklarasi | Bisa diisi `int`? | Bisa diisi `double`? |
+| --------- | ----------------- | -------------------- |
+| `int x`   | ✅                | ❌                   |
+| `double x`| ✅ (otomatis `10.0`) | ✅                |
+| `num x`   | ✅                | ✅                   |
+
+### 2.4.7 String lanjutan: escape, multiline, penggabungan
+
+**Escape karakter.** `$` di dalam string selalu dianggap awal interpolasi. Untuk menulis tanda dolar apa adanya, escape dengan backslash:
+
+```dart
+void main() {
+  print('Harga: \$100');   // Harga: $100
+  print('a\tb');           // a   b  (tab)
+  print('baris 1\nbaris 2'); // dua baris
+}
+```
+
+**String multiline.** Pakai tiga petik (`'''` atau `"""`) supaya tidak perlu menulis `\n`:
+
+```dart
+void main() {
+  const puisi = '''
+Belajar Dart
+setiap hari''';
+  print(puisi);
+}
+```
+
+**Penggabungan.** Selain `+`, dua literal string yang berdampingan (dipisah spasi atau enter) otomatis digabung saat compile:
+
+```dart
+void main() {
+  print('Dart' ' ' 'Fundamentals'); // Dart Fundamentals
+}
+```
+
+Cara ini lebih rapi daripada `+` untuk string panjang yang dipecah beberapa baris.
+
+### 2.4.8 `Symbol`
+
+`Symbol` adalah identifier yang unik dan ringan, dipakai untuk merepresentasikan nama (misalnya nama operasi atau nama properti) sebagai data:
+
+```dart
+void main() {
+  Symbol a = #nama;
+  Symbol b = Symbol('nama lengkap');
+
+  print(a);        // Symbol("nama")
+  print(b);        // Symbol("nama lengkap")
+  print(a == #nama); // true — symbol dengan nama sama dianggap identik
+}
+```
+
+Sintaks `#nama` hanya untuk nama tanpa spasi. Untuk nama berspasi, gunakan konstruktor `Symbol('...')`. Di praktik sehari-hari `Symbol` jarang dipakai; kamu akan lebih sering menemuinya di kode yang memakai reflection atau API berbasis nama.
+
 ### Ringkasan tipe data
 
 | Tipe      | Contoh nilai              | Keterangan                              |
 | --------- | ------------------------- | --------------------------------------- |
 | `int`     | `20`, `-5`                | Bilangan bulat                          |
+| `num`     | `10`, `3.5`               | Induk `int` dan `double`                |
 | `double`  | `85.5`, `3.14`            | Bilangan pecahan                        |
 | `String`  | `'Purwa'`                 | Teks, immutable                         |
 | `bool`    | `true`, `false`           | Nilai kebenaran                         |
 | `List`    | `[1, 2, 3]`               | Kumpulan berurutan, boleh duplikat      |
 | `Set`     | `{1, 2, 3}`               | Kumpulan unik, tanpa urutan             |
 | `Map`     | `{'a': 1}`                | Pasangan kunci dan nilai                |
+| `Symbol`  | `#nama`                   | Identifier unik sebagai data            |
 
 ## 2.5 Type Inference
 
@@ -714,6 +847,23 @@ Output:
 3.33
 ```
 
+### 2.6.5 Konversi Boolean
+
+Boolean paling gampang dikonversi **ke** string, tapi arah sebaliknya tidak punya method bawaan:
+
+```dart
+void main() {
+  bool aktif = true;
+  print(aktif.toString()); // 'true'
+
+  String input = 'true';
+  bool hasil = input.toLowerCase() == 'true'; // tidak ada bool.parse
+  print(hasil); // true
+}
+```
+
+Tidak ada `bool.parse()` atau `bool.tryParse()` di Dart. Kalau menerima input dari user atau file (misalnya `"true"`/`"false"`), bandingkan sendiri dengan `==` — dan hati-hati pada nilai tak terduga (`"ya"`, `"1"`, string kosong) yang semuanya akan jadi `false`.
+
 ### Ringkasan konversi
 
 | Keperluan                     | Cara                        |
@@ -725,6 +875,8 @@ Output:
 | double → int (bulat bawah)    | `nilai.toInt()`             |
 | double → int (terdekat)       | `nilai.round()`             |
 | double → String 2 desimal     | `nilai.toStringAsFixed(2)`  |
+| bool → String                 | `nilai.toString()`          |
+| String → bool                 | `input.toLowerCase() == 'true'` |
 
 ## 2.7 String Interpolation
 
@@ -1141,7 +1293,7 @@ void main() {
 
   print(panjang); // null, tidak error
 
-  String namaLengkap = 'Purwa';
+  String? namaLengkap = 'Purwa';
   print(namaLengkap?.length); // 5
 }
 ```
@@ -1174,6 +1326,82 @@ Purwa
 Purwa
 ```
 
+#### `!` — non-null assertion
+
+Operator `!` memberi tahu Dart "percaya sama aku, nilai ini tidak null". Pengecekan dihilangkan, dan kalau ternyata null program langsung gagal:
+
+```dart
+void main() {
+  String? nama = ambilNama();
+  print(nama!.toUpperCase()); // PURWA
+
+  String? kosong = ambilNamaKosong();
+  print(kosong?.length); // null, aman
+  // print(kosong!.length); // runtime error: Null check operator used on a null value
+}
+
+String? ambilNama() => 'Purwa';
+String? ambilNamaKosong() => null;
+```
+
+| Operator | Arti                                     | Kalau nilainya `null`           |
+| -------- | ---------------------------------------- | ------------------------------- |
+| `?.`     | akses kalau tidak null                   | hasil ekspresi `null` (aman)     |
+| `!`      | "jamin tidak null", akses langsung       | error runtime                    |
+| `??`     | nilai pengganti kalau null               | memakai nilai pengganti          |
+
+Aturan praktis: pakai `?.` dan `??` sebagai default, dan simpan `!` untuk kasus yang benar-benar sudah dijamin oleh kode di atasnya (misalnya setelah `if (x != null)` atau setelah inisialisasi manual).
+
+### 2.8.8 Type Test dan Type Cast
+
+Dart bisa memeriksa dan mengubah tipe saat runtime. Ini penting saat berhadapan dengan `dynamic`, `Object`, atau data dari JSON.
+
+**`is` dan `is!` — memeriksa tipe.** Hasilnya `bool`:
+
+```dart
+void main() {
+  dynamic data = 'Dart';
+
+  print(data is String);   // true
+  print(data is int);      // false
+  print(data is! int);     // true
+  print(data.runtimeType); // String
+}
+```
+
+Yang istimewa: di dalam blok `if (data is String)`, Dart otomatis menganggap `data` bertipe `String` — namanya **type promotion** — jadi kamu bisa memanggil method `String` tanpa cast:
+
+```dart
+void main() {
+  dynamic angka = 10;
+  if (angka is int) {
+    print(angka + 5); // 15 — tanpa cast
+  }
+}
+```
+
+**`as` — cast paksa.** Mengubah tipe secara eksplisit. Kalau tipe aslinya tidak cocok, compile tetap lolos tapi program gagal saat runtime dengan `TypeError`:
+
+```dart
+void main() {
+  dynamic angka = 10;
+
+  print((angka as int).toDouble()); // 10.0
+
+  // print(angka as String);
+  // runtime error: type 'int' is not a subtype of type 'String' in type cast
+}
+```
+
+| Kebutuhan                       | Operator   |
+| ------------------------------- | ---------- |
+| Cek tipe, hasil `bool`          | `is`       |
+| Cek "bukan tipe ini"            | `is!`      |
+| Paksa ubah tipe (bisa gagal)    | `as`       |
+| Nama tipe sebenarnya saat runtime | `runtimeType` |
+
+Pola yang aman untuk data dinamis: cek dulu dengan `is`, baru cast atau langsung pakai di dalam blok yang sudah dipromosikan — jangan langsung `as` pada data yang belum tentu tipenya.
+
 ### Ringkasan operator
 
 | Kategori          | Operator                                     |
@@ -1184,7 +1412,8 @@ Purwa
 | Logika            | `&&` `\|\|` `!`                              |
 | Inkrement         | `++` `--`                                    |
 | Ternary           | `? :`                                        |
-| Null-aware        | `??` `?.` `??=`                              |
+| Null-aware        | `??` `?.` `??=` `!`                          |
+| Type test & cast  | `is` `is!` `as` `runtimeType`                |
 
 ## 2.9 Praktik Terapan
 

@@ -12,7 +12,7 @@
 
 void main() {
   String nama = 'Purwa';
-  String nim = '2023001';
+  String nim = '123456';
 
   double tugas = 85;
   double uts = 90;

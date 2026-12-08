@@ -12,4 +12,27 @@
 
 void main() {
   // TODO: mulai di sini
+  String a = "5";
+  int angka = int.parse(a);
+
+  print("Hasil");
+  print(angka + 1);
+
+  // soal 2
+  String p = "87.4123";
+  double p_parse = double.parse(p);
+  print(p_parse.toStringAsFixed(1));
+
+  // soal 3 
+  String abjat = "123";
+  int? ab_konversi = int.tryParse(abjat);
+
+  print(ab_konversi);
+
+  // soal 4
+  double nilai = 87.6;
+  print("soal no.4: ${nilai.toInt()}");
+  print("soal no.4: ${nilai.round()}");
+
+
 }

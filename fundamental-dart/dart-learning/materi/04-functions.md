@@ -114,11 +114,11 @@ Output:
 Halo, dunia!
 ```
 
-> ⚠️ Pemanggilan fungsi harus berada **setelah** deklarasinya, atau fungsi harus berada di atas. Dart mencari deklarasi dari atas ke bawah.
+> ℹ️ **Urutan deklarasi.** Fungsi *top-level* (di luar `main()`) boleh dipanggil walaupun deklarasinya ditulis **di bawah** pemanggilnya — Dart membaca seluruh isi file sebelum menjalankan `main()`. Yang **tidak boleh** adalah fungsi **lokal** (fungsi yang dideklarasikan di dalam badan fungsi lain): fungsi lokal harus dideklarasikan **sebelum** dipakai, kalau tidak akan muncul `Local variable 'x' can't be referenced before it is declared`. (Perilaku ini sudah diuji di Dart 3.14.)
 
 ### Memanggil fungsi
 
-Fungsi dipanggil dengan menuliskan namanya followed by tanda kurung.
+Fungsi dipanggil dengan menuliskan namanya lalu tanda kurung.
 
 ```dart
 void main() {
@@ -1050,7 +1050,130 @@ Contoh (jika inputnya `Purwa` lalu `20`):
 Masukkan nama: Masukkan umur: Purwa berumur 20 tahun
 ```
 
-## 4.14 Praktik Terapan
+## 4.14 Inner Function dan Higher-Order Function
+
+### Inner function — fungsi di dalam fungsi
+
+Fungsi boleh dideklarasikan di dalam fungsi lain. Fungsi seperti ini hanya bisa dipanggil dari dalam "rumah"-nya:
+
+```dart
+void main() {
+  int tambah(int a, int b) => a + b; // inner function
+  print(tambah(2, 3)); // 5
+}
+
+// print(tambah(1, 1)); // Error: tambah tidak dikenal di luar main()
+```
+
+Inner function berguna untuk helper kecil yang tidak perlu dipakai di tempat lain, dan membuat kode lebih mudah dibaca karena dekat dengan pemakaiannya.
+
+> ⚠️ Beda dengan fungsi top-level: inner function harus **dideklarasikan sebelum** dipanggil. Kalau dipakai dulu, muncul error `Local variable 'tambah' can't be referenced before it is declared`.
+
+### Fungsi sebagai nilai
+
+Di Dart, fungsi adalah *first-class object*: bisa disimpan di variabel, dikirim sebagai argumen, dan dikembalikan dari fungsi lain. Tipe fungsi ditulis `TipeReturn Function(TipeParam1, TipeParam2, ...)`:
+
+```dart
+void main() {
+  int Function(int, int) operasi = (a, b) => a + b;
+  print(operasi(2, 3)); // 5
+
+  operasi = (a, b) => a * b; // bisa diganti fungsi lain
+  print(operasi(2, 3)); // 6
+}
+```
+
+### Higher-order function
+
+Higher-order function (HOF) adalah fungsi yang **memakai fungsi lain sebagai parameter atau return value**:
+
+```dart
+// menerima fungsi sebagai parameter
+int terapkan(int a, int b, int Function(int, int) operasi) => operasi(a, b);
+
+// mengembalikan fungsi
+int Function(int) buatPengali(int n) => (x) => x * n;
+
+void main() {
+  print(terapkan(4, 5, (a, b) => a + b)); // 9
+  print(terapkan(4, 5, (a, b) => a * b)); // 20
+
+  final kaliTiga = buatPengali(3);
+  print(kaliTiga(7)); // 21
+}
+```
+
+Contoh HOF yang sudah sering kamu pakai: `map()`, `where()`, `forEach()`, `fold()`, dan `sort()` — semuanya menerima fungsi sebagai parameter. Inilah alasan anonymous function begitu sering muncul di kode Dart: kebanyakan dipakai sebagai argumen HOF.
+
+## 4.15 Recursive Function dan Stack Overflow
+
+Fungsi rekursif adalah fungsi yang memanggil dirinya sendiri. Wajib punya **base case** (kondisi berhenti), kalau tidak rekursinya tidak akan pernah selesai:
+
+```dart
+int faktorial(int n) {
+  if (n <= 1) return 1;        // base case
+  return n * faktorial(n - 1); // recursive case
+}
+
+void main() => print(faktorial(5)); // 120
+```
+
+Padanan versi perulangan (lihat 3.6) — sama-sama menghasilkan 120:
+
+```dart
+void main() {
+  int total = 1;
+  for (int i = 1; i <= 5; i++) {
+    total *= i;
+  }
+  print(total); // 120
+}
+```
+
+Rekursi membuat kode lebih ringkas untuk masalah yang strukturnya bercabang (pohon, faktorial, fibonacci). Tapi setiap panggilan menambah satu *frame* di call stack, dan stack punya batas:
+
+```dart
+// Jangan dijalankan sampai selesai: setiap panggilan menambah frame di stack
+int tanpaHenti(int n) => tanpaHenti(n + 1);
+
+void main() {
+  // print(tanpaHenti(1)); // Error: StackOverflowError setelah puluhan ribu panggilan
+  print('rekursi tanpa base case = stack penuh'); 
+}
+```
+
+Aturan praktis: untuk mengiterasi data pakai loop; rekursi hanya untuk struktur yang memang rekursif, dan pastikan kedalamannya wajar.
+
+## 4.16 Argumen Command-Line (`List<String> args`)
+
+Fungsi `main()` boleh punya parameter `List<String> args`. Isinya adalah argumen yang diketik saat menjalankan program:
+
+```dart
+void main(List<String> args) {
+  print('Jumlah argumen: ${args.length}');
+  for (final argumen in args) {
+    print('- $argumen');
+  }
+}
+```
+
+Jalankan seperti ini:
+
+```bash
+dart run bin/app.dart Eko "Kurniawan Khannedy"
+```
+
+Output:
+
+```text
+Jumlah argumen: 2
+- Eko
+- Kurniawan Khannedy
+```
+
+Argumen dipisah spasi, jadi argumen yang mengandung spasi harus diapit tanda petik. Ini bahan baku untuk membuat aplikasi CLI — misalnya `dart run bin/app.dart --help` atau mengirim nama file sebagai argumen.
+
+## 4.17 Praktik Terapan
 
 ### Menghitung luas dan keliling
 

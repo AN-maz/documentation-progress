@@ -13,4 +13,14 @@
 
 void main() {
   // TODO: mulai di sini
+
+  const PI = 3.14;
+  const String namaKursus = 'Dat fundamental';
+
+  final DateTime waktu = DateTime.now();
+
+  print(PI);
+  print(namaKursus);
+  print(waktu);
+  
 }

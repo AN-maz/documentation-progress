@@ -30,8 +30,8 @@ Koleksi adalah struktur data yang menyimpan sekumpulan nilai. Dart menyediakan t
 ### Analogi
 
 - **`List`** seperti buku catatan: nomor halaman (indeks) menentukan posisi data, dan kamu boleh menulis data yang sama dua kali.
-- **`Set`** seperti Tahoe di grup WhatsApp: setiap nomor hanya bisa satu anggota, dan urutannya tidak penting.
-- **`Map`** seperti bukuContacts: nama (kunci) menunjuk ke nomor telepon (nilai).
+- **`Set`** seperti grup WhatsApp: satu nomor hanya bisa menjadi anggota sekali, dan urutan anggota tidak penting.
+- **`Map`** seperti buku kontak: nama (kunci) menunjuk ke nomor telepon (nilai).
 
 ### Mendeklarasikan koleksi
 
@@ -593,7 +593,7 @@ Method lain yang tersedia: `contains()`, `length`, `isEmpty`, `isNotEmpty`, `cle
 
 ### 5.3.3 Set Operations
 
-`Set` punya operasi himpunan matematika yang sangat handy.
+`Set` punya operasi himpunan matematika yang praktis.
 
 | Method               | Arti                                                  |
 | -------------------- | ----------------------------------------------------- |
